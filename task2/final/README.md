@@ -53,17 +53,17 @@ New-Item -ItemType Directory -Path data -Force | Out-Null
 | 方法 | 路径 | 功能 |
 | --- | --- | --- |
 | GET | `/health` | 检查 SQLite 连接，成功返回 200，失败返回 503 |
-| POST | `/17/tasks` | 新建任务，成功返回 201 |
-| GET | `/17/tasks` | 查询任务列表，支持 `status`、`offset`、`limit` |
-| GET | `/17/tasks/{task_id}` | 查询单个任务 |
-| PATCH | `/17/tasks/{task_id}` | 更新任务状态 |
-| DELETE | `/17/tasks/{task_id}` | 删除任务，成功返回 204 |
-| GET | `/17/task/search` | 按 `keyword` 语义检索任务标题，支持 `status` 和 `limit` |
-| GET | `/17/stream/sync` | 同步纯文本进度流 |
-| GET | `/17/stream/async` | 异步纯文本进度流，支持 `count` 和 `interval` |
-| GET | `/17/tasks/{task_id}/progress` | 以 NDJSON 逐行返回任务进度 |
-| GET | `/17/sse` | SSE 进度演示 |
-| GET | `/17/tasks/{task_id}/sse` | 以 SSE 推送指定任务的进度 |
+| POST | `/tasks` | 新建任务，成功返回 201 |
+| GET | `/tasks` | 查询任务列表，支持 `status`、`offset`、`limit` |
+| GET | `/tasks/{task_id}` | 查询单个任务 |
+| PATCH | `/tasks/{task_id}` | 更新任务状态 |
+| DELETE | `/tasks/{task_id}` | 删除任务，成功返回 204 |
+| GET | `/task/search` | 按 `keyword` 语义检索任务标题，支持 `status` 和 `limit` |
+| GET | `/stream/sync` | 同步纯文本进度流 |
+| GET | `/stream/async` | 异步纯文本进度流，支持 `count` 和 `interval` |
+| GET | `/tasks/{task_id}/progress` | 以 NDJSON 逐行返回任务进度 |
+| GET | `/sse` | SSE 进度演示 |
+| GET | `/tasks/{task_id}/sse` | 以 SSE 推送指定任务的进度 |
 
 新建任务需要 `title`（1–100 个字符），可选填 `description` 和 `priority`（1–5，默认 1）。初始状态为 `pending`，可通过 PATCH 改为 `running` 或 `completed`，也可以改回 `pending`。进度端点会模拟进度变化，持久化状态通过 PATCH 更新。
 
