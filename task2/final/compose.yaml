@@ -1,0 +1,19 @@
+services:
+  web:
+    image: task-backend:v2
+    container_name: task-app
+    ports:
+      - "9000:8000"
+    build: .
+    volumes:
+      - "D:/DockerData/task2:/app/data"
+      - "D:/DockerData/model-cache:/root/.cache/huggingface"
+    environment:
+      DATABASE_PATH: ./data/tasks.db
+      CHROMA_PATH: ./data/chroma_data
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
