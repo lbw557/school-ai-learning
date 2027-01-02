@@ -5,7 +5,7 @@ def add_chroma(task_id,result,request):
         metadata=[{"description":result["description"],"priority":result["priority"],"status":result["status"]}]
     else:
         metadata = [{"priority": result["priority"], "status": result["status"]}]
-    embeddings=request.app.state.model.encode(title).tolist()
+    embeddings=request.app.state.model.encode(title).tolist()#根据title生成向量并存入向量库
     request.app.state.collection.add(ids=ids,documents=title,embeddings=embeddings,metadatas=metadata)
 def update_chroma(task_id,result,request):
     ids=[str(task_id)]

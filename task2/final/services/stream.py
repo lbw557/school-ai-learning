@@ -11,11 +11,11 @@ def check_id(task_id,db):
         raise TaskNotFound("Task not found")
 def sync_stream():
     for i in range(1,6):
-        time.sleep(1)
+        time.sleep(1)#每一秒输出一个
         yield f"Progress:{i*20}%\n"
 async def async_stream(count:int,interval:float):
     for i in range(1,count+1):
-        await asyncio.sleep(interval)
+        await asyncio.sleep(interval)#每interval输出一个
         yield f"Progress:{i*(100/count)}%\n"
 async def stream_tasks(task_id,db):
     task = get_tasks_by_id(task_id, db)
@@ -38,7 +38,7 @@ async def stream_tasks(task_id,db):
 async def sse():
     for i in range(1,5):
         await asyncio.sleep(1)
-        yield f"event:progress\ndata:{i*20}\n\n"
+        yield f"event:progress\ndata:{i*20}\n\n"#\n截断，\n\n终止
     await asyncio.sleep(1)
     yield "event:completed\ndata:100\n\n"
 async def get_tasks_sse(request,task_id,db):

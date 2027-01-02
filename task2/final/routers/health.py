@@ -5,7 +5,7 @@ router = APIRouter()
 @router.get("/health")
 def health():
     result=check_database()
-    if not result:
+    if not result:#检查数据库连接
         return JSONResponse(
             status_code=503,
             content={

@@ -20,7 +20,7 @@ async def lifespan(app: FastAPI):
         init_db(conn,cursor)
         app.state.model = SentenceTransformer(
             MODEL,
-            local_files_only=False
+            local_files_only=False#不使用本地模型
         )
 
         app.state.chroma_client = chromadb.PersistentClient(
@@ -31,20 +31,18 @@ async def lifespan(app: FastAPI):
             app.state.chroma_client.get_or_create_collection(
                 name=COLLECTION_NAME,
                 configuration={
-                    "hnsw": {"space": "cosine"}
+                    "hnsw": {"space": "cosine"}#使用余弦相似度
                 }
             )
         )
         result=select_all_tasks(cursor)
-        collect_chroma(result,app.state.model,app.state.collection)
+        collect_chroma(result,app.state.model,app.state.collection)#在向量库中同步已存在任务
     finally:
         db.close()
     yield
-
-
 app = FastAPI(lifespan=lifespan)
-exception_handler(app)
-app.middleware("http")(my_middleware)
+exception_handler(app)#报错处理
+app.middleware("http")(my_middleware)#中间件
 app.include_router(router_task,tags=["tasks"])
 app.include_router(router_stream,tags=["stream"])
 app.include_router(router_search,tags=["search"])

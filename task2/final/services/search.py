@@ -1,8 +1,6 @@
-from repositories.vector import add_chroma,update_chroma,delete_chroma
-
 def output_chroma(result):
     final = []
-    for i in range(len(result["ids"][0])):
+    for i in range(len(result["ids"][0])):#因为只有一个keyword，所以输出格式为{ids:[[a,b...]],title:[[a,b...]]...}
         temp = {}
         temp["id"] = int(result["ids"][0][i])
         temp["title"] = result["documents"][0][i]
@@ -13,9 +11,10 @@ def output_chroma(result):
         final.append(temp)
     return final
 def match_tasks(request,keyword,limit,status):
-    words=request.app.state.model.encode(keyword)
+    words=request.app.state.model.encode(keyword)#生成keyword向量
     if request.app.state.collection.count()!=0:
         if status is not None:
+            #在向量库匹配keyword向量，显示前limit条，限定status为status
             result=request.app.state.collection.query(query_embeddings=[words],n_results=limit,where={"status":status})
             if result["ids"][0]:
                 final=output_chroma(result)
